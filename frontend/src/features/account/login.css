@@ -1,0 +1,209 @@
+.sg-login.sg-access {
+  --night:0;
+  --dusk:0;
+  --horizon:#edf5ef;
+  --depth:#d9ebe8;
+  grid-template-columns:minmax(0,3fr) minmax(410px,2fr);
+  overflow-x:clip;
+  background:radial-gradient(ellipse at 55% 75%,var(--depth),transparent 62%),var(--horizon);
+}
+[data-theme=dark] .sg-login.sg-access {
+  --horizon:#050f14;
+  --depth:#0b2628;
+  --surface:#0d1d20;
+  --surface-2:#152b30;
+  --ink:#f3f9fa;
+  --blue:#a7f0d3;
+  --muted:#b7cccb;
+  --line:#294143;
+  --blue-soft:#143331;
+}
+.sg-access .sg-cover {
+  position:sticky; top:0; align-self:start; height:100svh; min-height:510px;
+  padding:clamp(26px,5.5svh,68px) clamp(25px,4.25vw,82px);
+  background:none; overflow:visible; touch-action:pan-y pinch-zoom;
+}
+/* The image continues under the controls. Fade the whole scene, including the stars. */
+.sg-access .login-landscape {
+  position:absolute; inset:0 -35% 0 0; z-index:-1; isolation:isolate;
+  overflow:hidden; pointer-events:none; background:#244e55;
+  mask-image:linear-gradient(90deg,#000 38%,#000f 46%,#000d 56%,#0008 68%,#0002 81%,transparent 95%);
+}
+.sg-access .login-landscape .hero-film::after {
+  background:
+    radial-gradient(ellipse 64% 36% at 7% 0,#03282ee0,transparent),
+    radial-gradient(ellipse 60% 38% at 20% 69%,#021e2e88,transparent),
+    radial-gradient(ellipse at 39% 35%,#ffda8930,transparent 42%),
+    linear-gradient(180deg,#1a646f7a,transparent 35%,#061f2c50 58%,#05282ba6 74%,#03191eeb);
+}
+.sg-access .login-light,.sg-access .login-light > div {
+  position:absolute; inset:0; pointer-events:none;
+}
+.sg-access .login-light > * {transition:opacity .58s ease-out}
+.sg-access .login-sunset {
+  opacity:var(--dusk);
+  background:
+    radial-gradient(ellipse 60% 30% at 36% 40%,#ffaf545c,transparent),
+    linear-gradient(180deg,#1a1c4df2,#b85a72b5 25%,#ffb58222 40%,transparent 56%);
+}
+.sg-access .login-night {
+  opacity:var(--night);
+  background:
+    radial-gradient(ellipse 48% 34% at 44% 42%,#3e628c3b,transparent 86%),
+    linear-gradient(180deg,#02091cff,#091739fb 16%,#133559f5 30%,#12456cb0 43%,#091d4473 54%,#03173269 68%,#021321a1);
+}
+.sg-access .login-stars {
+  position:absolute; top:0; left:0; width:100%; height:51%;
+  opacity:clamp(0,calc(var(--night) * 1.8 - .8),1);
+  mask-image:linear-gradient(#000 52%,#000a 66%,transparent 76%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sg-access .login-landscape .hero-film video {
+    animation:login-camera 16s ease-in-out infinite alternate paused;
+  }
+  .sg-access .login-landscape.motion-active .hero-film video {animation-play-state:running}
+  @keyframes login-camera {
+    from {transform:scale(1.04) translateX(1.4%)}
+    to {transform:scale(1.115) translate(-2.5%,1.1%)}
+  }
+}
+.sg-access[data-motion=false] .login-light > * {transition:none}
+.sg-access[data-motion=false] .sg-cover .paint-layer {animation-play-state:paused}
+.sg-access .sg-wordmark .genie-name {text-shadow: 0 2px 10px #052c2461}
+.sg-access .sg-cover .sg-cover-copy {
+  margin-top:0;
+  max-width: 100%;
+  text-shadow: 0 2px 15px #001d1699;
+}
+.sg-access .sg-cover h1.welcome-title {
+  font-size: min(11.7cqw, 9svh, 5.4rem);
+  letter-spacing: -.05em;
+  line-height: 1.04;
+  margin: 10px 0 15px;
+}
+.sg-access .sg-cover-copy p {font-size: clamp(1rem, 1.35vw, 1.25rem); max-width: 44ch; margin: 0; color: #f4f9f2}
+.sg-access .sg-signin {
+  min-width:0;
+  padding:84px clamp(22px,3vw,58px) 44px;
+  grid-template-columns:minmax(0,440px);
+}
+.sg-access .sg-login-theme {right: clamp(20px, 3vw, 44px); top: 19px}
+.sg-access .sg-login-theme .theme-toggle {border-radius: 12px; background: color-mix(in srgb, var(--surface) 52%, transparent)}
+.sg-access .sg-login-theme .theme-toggle button {border-radius: 8px; min-height: 34px}
+.sg-access .sg-auth-card {
+  width: 100%; min-width: 0; padding: clamp(21px, 2.5vw, 38px);
+  border-radius: 26px;
+  border: 1px solid color-mix(in srgb,var(--surface) 76%,var(--muted));
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  box-shadow: 0 18px 65px #1c513411, inset 0 1px 1px #ffffff29;
+  backdrop-filter: blur(20px) saturate(1.25);
+}
+.sg-access .sg-auth-card h2 {margin: 0 0 8px; font-size: clamp(1.85rem, 2.65vw, 2.5rem); letter-spacing: -.045em}
+.sg-access .sg-auth-card > p {margin-bottom: 26px}
+.sg-access .entry-back {
+  display:inline-flex; align-items:center; gap:6px;
+  border:none; padding:6px 0; margin:0 0 9px; color:var(--blue);
+  background:transparent; font-weight:650; font-size:.9rem;
+}
+.sg-access .entry-back:hover {text-decoration:underline; text-underline-offset:3px}
+.sg-access #access-title:focus {outline:none}
+.sg-access .sg-form {gap: 18px}
+.sg-access .access-password {display: grid; gap: 6px; min-width: 0}
+.sg-access .access-field {position: relative; display: flex; align-items: center; min-width: 0}
+.sg-access .access-field > svg {position: absolute; left: 15px; color: var(--muted); pointer-events: none}
+.sg-access .access-field:focus-within > svg {color: var(--blue)}
+.sg-access .access-field input {
+  padding-left: 43px; min-height: 48px;
+  border-radius: 12px; font-size: 1rem; font-weight: 450; min-width: 0;
+  border-color: color-mix(in srgb, var(--line) 79%, var(--muted));
+}
+.sg-access .access-field input::placeholder {color: var(--muted); opacity: .92}
+.sg-access .access-field input:focus {border-color: var(--blue); box-shadow: 0 0 0 4px color-mix(in srgb,var(--blue) 14%, transparent)}
+.sg-access .access-field.sg-password input {padding-right: 64px}
+.sg-access .sg-password button {font-weight: 650; font-size: .875rem; padding: 0 6px; right: 6px}
+.sg-access .voice-choice {cursor: pointer}
+.sg-access .voice-choice input {margin: 0; flex: none}
+.sg-access .sg-error {margin: 0; overflow-wrap: anywhere; font-size: .94rem}
+.sg-access .sg-auth-card .button.primary {
+  background: linear-gradient(115deg,#105947, #107561);
+  color: #fff; border: 1px solid #0d654e;
+  min-height: 50px; border-radius: 12px; font-size: 1rem;
+  box-shadow: 0 4px 13px #15634923;
+}
+.sg-access .welcome-submit::before {background: linear-gradient(115deg,#104937,#0b6958)}
+.sg-access .access-switch {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 6px;
+  border-top: 1px solid var(--line); padding-top: 17px; margin-top: 22px;
+  color: var(--muted); font-size: .9rem;
+}
+.sg-access .access-switch .sg-text {font-size: inherit; text-align: center}
+.sg-access .access-switch .sg-text:hover {text-decoration: underline; text-underline-offset: 3px}
+
+@media (prefers-reduced-motion:no-preference) {
+  .sg-login.sg-access {animation:sg-enter-login .55s ease-out}
+  @keyframes sg-enter-login {from {opacity:.45; clip-path:inset(2% 2% round 32px)} to {opacity:1; clip-path:inset(0 round 0)}}
+  .sg-access[data-motion=true] .genie-mark path:last-child {
+    transform-box: fill-box; transform-origin: center;
+    animation: sg-glint 4.8s ease-in-out infinite;
+  }
+  .app-shell:has(+ .welcome-toast) {animation: sg-open-workspace .46s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sg-open-workspace {from {opacity: .35; clip-path: inset(0 8% 0 0 round 0 50px 50px 0)} to {opacity: 1; clip-path: inset(0)}}
+  @keyframes sg-glint {0%,62%,100% {transform: scale(1)} 74% {transform: scale(.68) rotate(-10deg)} 83% {transform: scale(1.17) rotate(12deg)}}
+}
+@media (pointer:coarse) {
+  .sg-access .theme-toggle button, .sg-access .sg-text, .sg-access .voice-choice {min-height: 44px}
+}
+@media (max-width:760px) {
+  .sg-login.sg-access {grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr}
+  .sg-access .sg-cover {position:relative; height:clamp(310px,37svh,385px); padding:18px 20px; min-height:0}
+  .sg-access .sg-cover .sg-cover-copy {display:none}
+  .sg-access .login-landscape {
+    inset:0 0 -5%;
+    mask-image:linear-gradient(#000 55%,#000e 65%,#0005 84%,transparent);
+  }
+  .sg-access .login-landscape .hero-film::after {
+    background:
+      radial-gradient(ellipse 82% 48% at 8% 5%, #032e2ae3, transparent),
+      linear-gradient(180deg,#07445077,transparent 37%,#042c28cf 82%,#042b27eb);
+  }
+  .sg-large-type .sg-access .sg-cover {min-height:365px}
+  .sg-access .sg-wordmark {gap: 8px}
+  .sg-access .sg-wordmark .genie-mark {width: 38px}
+  .sg-access .sg-wordmark .genie-name {font-size: 1.5625rem}
+  .sg-access .sg-signin {padding: 68px 14px 24px; align-content: start}
+  .sg-access .sg-login-theme {top:10px; right:max(14px, 50% - 220px)}
+  .sg-access .sg-auth-card {padding: 23px 20px; border-radius: 21px}
+  .sg-access .sg-auth-card > p {margin-bottom: 21px}
+  .sg-access .sg-form {gap: 14px}
+  .sg-access .access-switch {padding-top: 10px; margin-top: 16px}
+}
+@media (max-width:389px) {
+  .sg-access .sg-signin {padding-inline: 10px}
+  .sg-access .sg-auth-card {padding-inline: 14px}
+  .sg-access .access-field > svg {left: 10px}
+  .sg-access .access-field input {padding-left: 34px}
+  .sg-access .access-field.sg-password input {padding-right: 52px}
+  .sg-access .sg-password button {right: 2px}
+}
+
+@media (min-width:761px) and (max-height:690px) {
+  .sg-access .sg-cover-copy p {display:none}
+  .sg-access .sg-cover {padding-block:25px}
+  .sg-access .sg-signin {padding-block:74px 22px}
+}
+@media (min-width:761px) and (max-width:1050px) {
+  .sg-access .sg-cover-copy p {font-size:1rem}
+}
+.sg-large-type .sg-access .sg-cover-copy p {display:none}
+.sg-large-type .sg-access .sg-wordmark .genie-name {font-size:clamp(24px,3.4vw,48px)}
+.sg-large-type .sg-access .theme-toggle button {padding-inline:6px}
+@media (max-width:480px), (min-width:761px) and (max-width:1060px) {
+  .sg-access .sg-login-theme .theme-toggle {width:auto}
+  .sg-access .sg-login-theme .theme-toggle button {padding-inline:7px}
+  .sg-large-type .sg-access .theme-toggle button span {display:none}
+  .sg-large-type .sg-access .theme-toggle button {width:39px}
+}
+@media (max-width:409px), (min-width:761px) and (max-width:920px) {
+  .sg-access .sg-login-theme .theme-toggle button {width:40px; justify-content:center}
+  .sg-access .sg-login-theme .theme-toggle button span {display:none}
+}

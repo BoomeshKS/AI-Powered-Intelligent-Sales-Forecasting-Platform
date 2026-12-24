@@ -1,0 +1,2 @@
+reference,sold_on,sku,product,category,rep,quantity,unit_price,unit_cost,discount,currency
+EXAMPLE-001,2026-06-01,TRAINING,Training session,Services,Example rep,2,1500.00,600.00,100.00,INR

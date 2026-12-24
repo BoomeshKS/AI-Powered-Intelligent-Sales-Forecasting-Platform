@@ -1,0 +1,138 @@
+.sg-deal-board,.sg-pipeline,.sg-simulator {
+  min-width:0;
+  container-type:inline-size;
+}
+.sg-pipe-views {
+  display:inline-flex;
+  max-width:100%;
+  gap:3px;
+  padding:4px;
+  border-radius:12px;
+  background:var(--surface-2);
+}
+.leads-table-card .sg-pipe-views {margin-top:14px}
+.sg-pipe-views button,.sg-pipeline button,.sg-simulator button {
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  justify-content:center;
+  padding:6px 10px;
+  min-height:36px;
+  color:var(--blue);
+  background:none;
+  font:inherit;
+  font-size:.875rem;
+  font-weight:650;
+  border:none;
+  border-radius:8px;
+  transition:color .2s,background-color .2s,box-shadow .2s;
+}
+.sg-pipe-views button {color:var(--muted)}
+.sg-pipe-views [aria-pressed="true"] {background:var(--surface);color:var(--blue);box-shadow:0 1px 4px #163d231a}
+.sg-pipeline button:hover:not(:disabled),.sg-simulator button:hover:not(:disabled),
+.sg-pipe-views button[aria-pressed=false]:hover {background-color:var(--blue-soft)}
+.sg-pipeline :disabled,.sg-simulator :disabled {opacity:.6;cursor:default}
+.sg-pipeline .pipe-help,.pipe-actions,.sg-simulator .sim-result-head,.pipe-lane header,.pipe-lane h3 {
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+}
+.sg-pipeline .pipe-help {font-size:.875rem;color:var(--muted);margin:10px 0 12px}
+.pipe-help > span {flex:1}
+.pipe-help > div {display:flex;gap:6px}
+.sg-pipeline .pipe-help button {padding:6px;border:1px solid var(--line);min-width:36px}
+.sg-pipeline .pipe-error {color:var(--red,var(--ink));font-weight:600}
+.pipe-rail {
+  display:grid;
+  gap:12px;
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 24px) / 3);
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  scroll-snap-type:x proximity;
+  scrollbar-color:var(--line) transparent;
+  padding:2px 1px 10px;
+}
+.pipe-lane {
+  scroll-snap-align:start;
+  border:1px solid transparent;
+  padding:10px;
+  border-radius:14px;
+  background:var(--surface-2);
+  transition:background-color .18s,border-color .18s;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.pipe-lane[data-over="true"] {border-color:var(--teal);background:var(--blue-soft)}
+.pipe-lane header {padding:2px 3px 8px}
+.sg-pipeline .pipe-lane h3 {font-size:.94rem;color:var(--ink);margin:0}
+.pipe-lane h3::before {content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.pipe-lane[data-stage="New"] h3::before,.pipe-lane[data-stage="Contacted"] h3::before {background:#8ba259}
+.pipe-lane[data-stage="Proposal"] h3::before,.pipe-lane[data-stage="Negotiation"] h3::before {background:#c18c39}
+.pipe-lane[data-stage$="Lost"] h3::before {background:#b96755}
+.pipe-lane h3 span {padding:1px 7px;border-radius:9px;font-size:.8rem;background:var(--surface);color:var(--muted)}
+.pipe-lane header b {color:var(--muted);font-size:.875rem}
+.pipe-lane article,.pipe-empty {
+  background:var(--surface);
+  border-radius:10px;
+  border:1px solid var(--line);
+  padding:12px;
+}
+.pipe-empty {color:var(--muted);border-style:dashed;text-align:center;font-size:.875rem;background:none;padding:22px 7px}
+.pipe-lane article {display:grid;gap:6px;grid-template-columns:minmax(0,1fr);box-shadow:var(--shadow);transition:box-shadow .2s,opacity .2s}
+.pipe-lane article + article {margin-top:8px}
+.pipe-lane article[draggable=true] {cursor:grab}
+.pipe-lane article:hover,.pipe-lane article:focus-within {box-shadow:0 4px 12px #0d433a14;border-color:color-mix(in srgb,var(--teal) 36%,var(--line))}
+.pipe-lane article[data-moving="true"] {opacity:.48}
+.pipe-card-heading {display:flex;align-items:flex-start;gap:5px;font-size:.97rem;line-height:1.35;color:var(--ink)}
+.pipe-card-heading svg {flex:none;color:var(--muted);margin:2px 0 0 -3px}
+.pipe-contact {font-size:.85rem;color:var(--muted)}
+.sg-pipeline article button {padding:4px;min-height:30px}
+.sg-pipeline .pipe-company {justify-self:start;text-align:left;max-width:100%;padding:0}
+.pipe-actions b {color:var(--ink);font-size:.96rem}
+.sg-pipeline .pipe-lane select,.sg-simulator .sim-inputs select {
+  min-width:0;width:100%;min-height:38px;padding:7px 9px;
+  font:inherit;font-size:.9rem;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;
+}
+.sg-simulator {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin-top:16px;color:var(--ink)}
+.sim-inputs,.sim-results {min-width:0;display:grid;gap:12px;align-content:center}
+.sim-inputs label {font-size:.95rem;font-weight:650}
+.sg-simulator .sim-inputs select {display:block;margin-top:6px;min-height:42px}
+.sim-presets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sg-simulator .sim-presets button {padding:8px 2px;display:grid;gap:2px;border:1px solid var(--line);color:var(--ink)}
+.sg-simulator .sim-presets button[aria-pressed="true"] {border-color:var(--teal);color:var(--blue);background:var(--blue-soft)}
+.sim-presets span {font-weight:500;font-size:.85rem}
+.sg-simulator .sim-range {display:grid;grid-template-columns:1fr auto;gap:5px}
+.sg-simulator .sim-range input {grid-column:1 / -1;width:100%;accent-color:var(--blue);margin:0;border:0;padding:0;min-height:24px}
+.sim-results {background:linear-gradient(135deg,var(--blue-soft),var(--surface-2));padding:18px;border-radius:14px;overflow-wrap:anywhere}
+.sg-simulator .sim-result-head {font-weight:650}
+.sg-simulator .sim-results output {font-size:clamp(1.5rem,4cqi,2.2rem);line-height:1.05;font-weight:700;color:var(--blue);letter-spacing:-.035em}
+.sg-simulator .sim-results span,.sg-simulator :is(.sim-inputs,.sim-results) p {margin:0;font-size:.9rem;color:var(--muted)}
+.sg-simulator .sim-results strong {display:block;color:var(--ink);font-size:1rem}
+.sim-track {height:9px;background:var(--surface);border-radius:5px;overflow:hidden}
+.sim-track i {display:block;height:100%;background:linear-gradient(90deg,var(--teal),#8aa552);transition:width .22s}
+@container (min-width:960px) {
+  .pipe-rail:not([data-count="3"]) {grid-auto-columns:calc((100% - 36px) / 4)}
+}
+@container (max-width:700px) {
+  .pipe-rail {grid-auto-columns:calc((100% - 12px) / 2)}
+  .sg-deal-board .sg-simulator {grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:455px) {
+  .pipe-rail {grid-auto-columns:min(92%,330px)}
+  .sg-deal-board .sg-pipe-views {display:flex}
+  .sg-deal-board .sg-pipe-views button {flex:1;padding:5px 1px;font-size:.81rem}
+  .sg-deal-board .sg-pipe-views svg {display:none}
+  .sg-simulator .sim-presets button {font-size:.8rem}
+}
+@media (max-width:780px),(pointer:coarse) {
+  .sg-pipe-views button,.sg-pipeline .pipe-help button,.sg-pipeline article button,.sg-simulator button {min-height:44px}
+  .sg-pipeline .pipe-help button {min-width:44px}
+  .sg-pipeline .pipe-lane select,.sg-simulator .sim-inputs select {min-height:44px;font-size:1rem}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pipe-rail {scroll-behavior:smooth}
+  .pipe-lane article,.sim-results {animation:pipe-arrive .26s ease-out}
+}
+@keyframes pipe-arrive {from {opacity:0;transform:translateY(7px)} to {opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce) {
+  .sg-pipe-views button,.sg-pipeline *,.sg-simulator * {transition:none!important}
+}

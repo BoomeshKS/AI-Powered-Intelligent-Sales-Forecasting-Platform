@@ -1,0 +1,70 @@
+.sg-login-theme {display:flex; align-items:center; gap:10px}
+.sg-size-trigger {
+  display:grid; place-items:center; flex:none; width:36px; height:36px; padding:0;
+  background:var(--surface); color:var(--ink); border:1px solid var(--line);
+  border-radius:10px; font:700 1rem/1 var(--font-workspace); cursor:pointer; letter-spacing:-.04em;
+}
+.sg-size-trigger:hover, .sg-size-control button:hover:not(:disabled) {background:var(--blue-soft);color:var(--blue)}
+.sg-size-panel {display:grid; justify-items:center; gap:1.25rem; text-align:center; padding:1rem 0}
+.sg-size-panel p,.sg-access-settings p {color:var(--muted); margin:0; line-height:1.5; font-size:.95rem}
+.sg-size-control,.sg-size-control [role=group],.sg-size-control button {
+  display:flex; align-items:center; justify-content:center; gap:.5rem; flex-wrap:wrap;
+}
+.sg-size-control [role=group] {border:1px solid var(--line); border-radius:12px; gap:0; background:var(--canvas)}
+.sg-size-control output {min-width:4em; text-align:center; font-weight:700; font-variant-numeric:tabular-nums; font-size:1rem; color:var(--ink)}
+.sg-size-control button {
+  color:var(--blue); min-width:44px; min-height:44px; border:0; border-radius:11px; padding:0 .5rem;
+  font:inherit; font-size:.9rem; font-weight:650; background:transparent; cursor:pointer
+}
+.sg-size-control button:disabled {opacity:.55; cursor:default}
+.sg-access-settings {display:grid; gap:1rem; padding:1.35rem}
+.sg-access-settings h2 {font-size:1.25rem; margin:0}
+.sg-access-settings>div {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding-top:1rem; border-top:1px solid var(--line)}
+.sg-access-settings strong {display:block; margin-bottom:.25rem}
+.app-shell .top-actions {gap:clamp(5px,.67vw,11px); flex-shrink:0}
+.topbar .breadcrumbs {min-width:0}
+.topbar .breadcrumbs strong {overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sg-large-type .topbar .breadcrumbs>span,.sg-large-type .topbar .breadcrumbs>b {display:none}
+.sg-large-type .topbar .phone-view-launch span {display:none}
+.sg-large-type .app-shell .sidebar .nav-link {height:auto; white-space:normal; line-height:1.25; padding-block:.42rem}
+.sg-large-type .app-shell .sidebar .genie-name {font-size:min(1.45rem,24px)}
+.sg-large-type .app-shell .sidebar .workspace-select {height:auto}
+.sg-large-type .sg-desk h1,.sg-large-type .sg-auth-card h2 {overflow-wrap:anywhere}
+.sg-large-type .sg-desk-head {flex-wrap:wrap}
+.sg-large-type .sg-kpis {grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.sg-large-type .sg-size-trigger {font-size:.9rem}
+.sg-largest-type .sg-desk h1 {font-size:1.65rem}
+.sg-large-type .lead-filters,.sg-large-type .radar-toolbar {flex-wrap:wrap}
+.sg-large-type .lead-filters select,.sg-large-type .radar-toolbar select {max-width:100%; height:auto; min-height:2rem}
+.sg-large-type .settings-section,.sg-large-type .settings-page,.sg-large-type .page-content .sg-panel {min-width:0; overflow-wrap:anywhere}
+.sg-large-type .settings-page .theme-toggle {flex-wrap:wrap}
+.sg-large-type .sg-topics {flex-wrap:wrap}
+.sg-large-type .sg-topics button {min-width:4.8rem}
+@media(max-width:1220px){
+  .topbar .breadcrumbs>span,.topbar .breadcrumbs>b,.app-shell .top-actions .phone-view-launch span {display:none}
+  .app-shell .top-actions .phone-view-launch {width:36px; padding:0; justify-content:center}
+}
+@media(max-width:1090px){
+  .app-shell .global-search span,.app-shell .global-search kbd {display:none}
+  .app-shell .top-actions .global-search {width:36px; min-width:0; padding:0; justify-content:center}
+}
+@media(max-width:780px){
+  .app-shell .top-actions {gap:4px}
+  .sg-size-trigger {width:34px; height:36px}
+  .sg-large-type .app-shell .topbar .mobile-brand .genie-name {display:none}
+  .sg-large-type .app-shell .m3-mobile-nav button {font-size:min(.7rem,3.5vw); overflow-wrap:anywhere}
+}
+@media(max-width:495px) {
+  .sg-large-type .sg-topics {display:grid; grid-template-columns:1fr 1fr}
+  .sg-large-type .sg-topics button {flex-direction:row; white-space:normal}
+  .app-shell .topbar .mobile-brand .genie-name {display:none}
+  .app-shell .topbar .top-actions .theme-toggle button {width:32px}
+  .app-shell .topbar .top-actions .top-icon {width:28px; padding:0}
+  .app-shell .topbar .top-actions .top-avatar {flex:none}
+}
+@media(max-width:350px) {
+  .app-shell .topbar .top-actions .theme-toggle button {width:27px}
+  .app-shell .topbar .top-actions {gap:2px}
+  .app-shell .topbar {padding-inline:5px}
+  .sg-large-type .sg-login-theme .theme-toggle button {font-size:.68rem; padding-inline:5px}
+}

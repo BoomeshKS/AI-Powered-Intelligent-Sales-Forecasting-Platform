@@ -1,0 +1,723 @@
+{
+  "sales_forecast": {
+    "historical_months": 48,
+    "forecast_months": 6,
+    "total_historical_sales": 14915600.82,
+    "forecast": [
+      {
+        "month": "2013-01",
+        "predicted_sales": 322979.1
+      },
+      {
+        "month": "2013-02",
+        "predicted_sales": 285671.75
+      },
+      {
+        "month": "2013-03",
+        "predicted_sales": 295344.21
+      },
+      {
+        "month": "2013-04",
+        "predicted_sales": 281492.08
+      },
+      {
+        "month": "2013-05",
+        "predicted_sales": 301984.35
+      },
+      {
+        "month": "2013-06",
+        "predicted_sales": 253734.68
+      }
+    ],
+    "forecast_deals": [
+      {
+        "month": "2013-01",
+        "predicted_deals": 110
+      },
+      {
+        "month": "2013-02",
+        "predicted_deals": 106
+      },
+      {
+        "month": "2013-03",
+        "predicted_deals": 118
+      },
+      {
+        "month": "2013-04",
+        "predicted_deals": 111
+      },
+      {
+        "month": "2013-05",
+        "predicted_deals": 122
+      },
+      {
+        "month": "2013-06",
+        "predicted_deals": 104
+      }
+    ]
+  },
+  "revenue_forecast": {
+    "historical_months": 48,
+    "total_historical_revenue": 14915600.82,
+    "total_historical_profit": 1521767.98,
+    "forecast_months": 6,
+    "forecast": [
+      {
+        "month": "2013-01",
+        "predicted_revenue": 322979.1,
+        "predicted_profit": 31070.76
+      },
+      {
+        "month": "2013-02",
+        "predicted_revenue": 285671.75,
+        "predicted_profit": 18735.88
+      },
+      {
+        "month": "2013-03",
+        "predicted_revenue": 295344.21,
+        "predicted_profit": 22086.31
+      },
+      {
+        "month": "2013-04",
+        "predicted_revenue": 281492.08,
+        "predicted_profit": 23506.04
+      },
+      {
+        "month": "2013-05",
+        "predicted_revenue": 301984.35,
+        "predicted_profit": 27925.53
+      },
+      {
+        "month": "2013-06",
+        "predicted_revenue": 253734.68,
+        "predicted_profit": 23550.53
+      }
+    ]
+  },
+  "sales_analytics": {
+    "total_records": 8399,
+    "total_sales": 14915600.82,
+    "total_profit": 1521767.98,
+    "total_deals": 5496,
+    "monthly_performance": [
+      {
+        "month": "2009-01",
+        "revenue": 516302.96,
+        "profit": 62326.4,
+        "deals": 133
+      },
+      {
+        "month": "2009-02",
+        "revenue": 332480.64,
+        "profit": 30422.68,
+        "deals": 101
+      },
+      {
+        "month": "2009-03",
+        "revenue": 411628.73,
+        "profit": 22802.96,
+        "deals": 124
+      },
+      {
+        "month": "2009-04",
+        "revenue": 393276.48,
+        "profit": 39132.73,
+        "deals": 118
+      },
+      {
+        "month": "2009-05",
+        "revenue": 230145.54,
+        "profit": 18035.35,
+        "deals": 119
+      },
+      {
+        "month": "2009-06",
+        "revenue": 263456.07,
+        "profit": 34640.55,
+        "deals": 105
+      },
+      {
+        "month": "2009-07",
+        "revenue": 380503.97,
+        "profit": 41749.43,
+        "deals": 120
+      },
+      {
+        "month": "2009-08",
+        "revenue": 329754.72,
+        "profit": 14682.84,
+        "deals": 127
+      },
+      {
+        "month": "2009-09",
+        "revenue": 325292.31,
+        "profit": 46652.05,
+        "deals": 123
+      },
+      {
+        "month": "2009-10",
+        "revenue": 361555.27,
+        "profit": 55228.01,
+        "deals": 100
+      },
+      {
+        "month": "2009-11",
+        "revenue": 248933.43,
+        "profit": 16222.22,
+        "deals": 106
+      },
+      {
+        "month": "2009-12",
+        "revenue": 415809.35,
+        "profit": 52643.51,
+        "deals": 118
+      },
+      {
+        "month": "2010-01",
+        "revenue": 336526.68,
+        "profit": 48177.27,
+        "deals": 108
+      },
+      {
+        "month": "2010-02",
+        "revenue": 271580.51,
+        "profit": 25999.13,
+        "deals": 109
+      },
+      {
+        "month": "2010-03",
+        "revenue": 217808.01,
+        "profit": 1116.68,
+        "deals": 110
+      },
+      {
+        "month": "2010-04",
+        "revenue": 266968.59,
+        "profit": 17306.51,
+        "deals": 95
+      },
+      {
+        "month": "2010-05",
+        "revenue": 283534.28,
+        "profit": 42636.66,
+        "deals": 129
+      },
+      {
+        "month": "2010-06",
+        "revenue": 293080.66,
+        "profit": 36130.26,
+        "deals": 108
+      },
+      {
+        "month": "2010-07",
+        "revenue": 229885.5,
+        "profit": 15918.45,
+        "deals": 109
+      },
+      {
+        "month": "2010-08",
+        "revenue": 207937.01,
+        "profit": 21862.78,
+        "deals": 125
+      },
+      {
+        "month": "2010-09",
+        "revenue": 418343.28,
+        "profit": 50022.73,
+        "deals": 134
+      },
+      {
+        "month": "2010-10",
+        "revenue": 365251.98,
+        "profit": 48596.75,
+        "deals": 121
+      },
+      {
+        "month": "2010-11",
+        "revenue": 290670.35,
+        "profit": 23345.07,
+        "deals": 113
+      },
+      {
+        "month": "2010-12",
+        "revenue": 368093.95,
+        "profit": 32759.19,
+        "deals": 132
+      },
+      {
+        "month": "2011-01",
+        "revenue": 251467.23,
+        "profit": 17704.56,
+        "deals": 96
+      },
+      {
+        "month": "2011-02",
+        "revenue": 299890.14,
+        "profit": 20848.88,
+        "deals": 111
+      },
+      {
+        "month": "2011-03",
+        "revenue": 296035.87,
+        "profit": 43243.56,
+        "deals": 107
+      },
+      {
+        "month": "2011-04",
+        "revenue": 288213.4,
+        "profit": 36106.24,
+        "deals": 110
+      },
+      {
+        "month": "2011-05",
+        "revenue": 262628.5,
+        "profit": 25585.24,
+        "deals": 118
+      },
+      {
+        "month": "2011-06",
+        "revenue": 197740.85,
+        "profit": 17478.47,
+        "deals": 105
+      },
+      {
+        "month": "2011-07",
+        "revenue": 287905.19,
+        "profit": 36903.84,
+        "deals": 118
+      },
+      {
+        "month": "2011-08",
+        "revenue": 274578.48,
+        "profit": 24378.93,
+        "deals": 104
+      },
+      {
+        "month": "2011-09",
+        "revenue": 276049.8,
+        "profit": 33098.01,
+        "deals": 116
+      },
+      {
+        "month": "2011-10",
+        "revenue": 305660.45,
+        "profit": 49054.12,
+        "deals": 113
+      },
+      {
+        "month": "2011-11",
+        "revenue": 367769.5,
+        "profit": 39560.02,
+        "deals": 102
+      },
+      {
+        "month": "2011-12",
+        "revenue": 328877.31,
+        "profit": 37494.12,
+        "deals": 117
+      },
+      {
+        "month": "2012-01",
+        "revenue": 340626.51,
+        "profit": 43312.52,
+        "deals": 111
+      },
+      {
+        "month": "2012-02",
+        "revenue": 276132.5,
+        "profit": 25158.43,
+        "deals": 108
+      },
+      {
+        "month": "2012-03",
+        "revenue": 348208.33,
+        "profit": 37636.13,
+        "deals": 136
+      },
+      {
+        "month": "2012-04",
+        "revenue": 268024.97,
+        "profit": 31361.04,
+        "deals": 126
+      },
+      {
+        "month": "2012-05",
+        "revenue": 384588.06,
+        "profit": 29371.44,
+        "deals": 129
+      },
+      {
+        "month": "2012-06",
+        "revenue": 276580.94,
+        "profit": 30454.28,
+        "deals": 103
+      },
+      {
+        "month": "2012-07",
+        "revenue": 242809.7,
+        "profit": 26393.59,
+        "deals": 111
+      },
+      {
+        "month": "2012-08",
+        "revenue": 302745.12,
+        "profit": 13660.95,
+        "deals": 125
+      },
+      {
+        "month": "2012-09",
+        "revenue": 318271.57,
+        "profit": 34579.9,
+        "deals": 123
+      },
+      {
+        "month": "2012-10",
+        "revenue": 351246.73,
+        "profit": 21137.51,
+        "deals": 133
+      },
+      {
+        "month": "2012-11",
+        "revenue": 256020.1,
+        "profit": 27543.05,
+        "deals": 91
+      },
+      {
+        "month": "2012-12",
+        "revenue": 354709.34,
+        "profit": 21292.94,
+        "deals": 96
+      }
+    ],
+    "salesperson_field_available": false,
+    "salesperson_field": null,
+    "salesperson_performance": [],
+    "category_performance": [
+      {
+        "product_category": "Technology",
+        "total_sales": 5984248.18,
+        "total_profit": 886313.52,
+        "total_orders": 1858
+      },
+      {
+        "product_category": "Furniture",
+        "total_sales": 5178590.54,
+        "total_profit": 117433.03,
+        "total_orders": 1561
+      },
+      {
+        "product_category": "Office Supplies",
+        "total_sales": 3752762.1,
+        "total_profit": 518021.43,
+        "total_orders": 3632
+      }
+    ],
+    "subcategory_performance": [
+      {
+        "product_sub_category": "Office Machines",
+        "total_sales": 2168697.14,
+        "total_profit": 307712.93,
+        "total_orders": 334
+      },
+      {
+        "product_sub_category": "Tables",
+        "total_sales": 1896008.14,
+        "total_profit": -99062.5,
+        "total_orders": 355
+      },
+      {
+        "product_sub_category": "Telephones and Communication",
+        "total_sales": 1889313.8,
+        "total_profit": 316951.62,
+        "total_orders": 840
+      },
+      {
+        "product_sub_category": "Chairs & Chairmats",
+        "total_sales": 1761836.55,
+        "total_profit": 149649.73,
+        "total_orders": 375
+      },
+      {
+        "product_sub_category": "Copiers and Fax",
+        "total_sales": 1130361.3,
+        "total_profit": 167361.49,
+        "total_orders": 87
+      },
+      {
+        "product_sub_category": "Storage & Organization",
+        "total_sales": 1070182.6,
+        "total_profit": 6664.15,
+        "total_orders": 537
+      },
+      {
+        "product_sub_category": "Binders and Binder Accessories",
+        "total_sales": 1022957.59,
+        "total_profit": 307413.39,
+        "total_orders": 868
+      },
+      {
+        "product_sub_category": "Bookcases",
+        "total_sales": 822652.04,
+        "total_profit": -33582.13,
+        "total_orders": 188
+      },
+      {
+        "product_sub_category": "Computer Peripherals",
+        "total_sales": 795875.94,
+        "total_profit": 94287.48,
+        "total_orders": 731
+      },
+      {
+        "product_sub_category": "Appliances",
+        "total_sales": 736991.54,
+        "total_profit": 97158.06,
+        "total_orders": 423
+      },
+      {
+        "product_sub_category": "Office Furnishings",
+        "total_sales": 698093.81,
+        "total_profit": 100427.93,
+        "total_orders": 757
+      },
+      {
+        "product_sub_category": "Paper",
+        "total_sales": 446452.86,
+        "total_profit": 45263.2,
+        "total_orders": 1150
+      },
+      {
+        "product_sub_category": "Envelopes",
+        "total_sales": 174085.8,
+        "total_profit": 48182.6,
+        "total_orders": 244
+      },
+      {
+        "product_sub_category": "Pens & Art Supplies",
+        "total_sales": 167107.22,
+        "total_profit": 7564.78,
+        "total_orders": 607
+      },
+      {
+        "product_sub_category": "Scissors, Rulers and Trimmers",
+        "total_sales": 80996.31,
+        "total_profit": -7799.25,
+        "total_orders": 144
+      },
+      {
+        "product_sub_category": "Labels",
+        "total_sales": 38981.55,
+        "total_profit": 13677.17,
+        "total_orders": 285
+      },
+      {
+        "product_sub_category": "Rubber Bands",
+        "total_sales": 15006.63,
+        "total_profit": -102.67,
+        "total_orders": 178
+      }
+    ],
+    "region_performance": [
+      {
+        "region": "West",
+        "total_sales": 3597549.28,
+        "total_profit": 297008.61,
+        "total_orders": 1330
+      },
+      {
+        "region": "Ontario",
+        "total_sales": 3063212.48,
+        "total_profit": 346868.54,
+        "total_orders": 1235
+      },
+      {
+        "region": "Prarie",
+        "total_sales": 2837304.6,
+        "total_profit": 321160.12,
+        "total_orders": 1148
+      },
+      {
+        "region": "Atlantic",
+        "total_sales": 2014248.2,
+        "total_profit": 238960.66,
+        "total_orders": 748
+      },
+      {
+        "region": "Quebec",
+        "total_sales": 1510195.08,
+        "total_profit": 140426.65,
+        "total_orders": 587
+      },
+      {
+        "region": "Yukon",
+        "total_sales": 975867.37,
+        "total_profit": 73849.21,
+        "total_orders": 396
+      },
+      {
+        "region": "Northwest Territories",
+        "total_sales": 800847.33,
+        "total_profit": 100653.08,
+        "total_orders": 269
+      },
+      {
+        "region": "Nunavut",
+        "total_sales": 116376.48,
+        "total_profit": 2841.11,
+        "total_orders": 56
+      }
+    ],
+    "top_10_products": [
+      {
+        "product_name": "Global Troyª Executive Leather Low-Back Tilter",
+        "total_sales": 275941.52,
+        "total_profit": 79284.78,
+        "total_orders": 17
+      },
+      {
+        "product_name": "Polycom ViewStationª ISDN Videoconferencing Unit",
+        "total_sales": 255303.97,
+        "total_profit": -17771.27,
+        "total_orders": 7
+      },
+      {
+        "product_name": "Canon PC940 Copier",
+        "total_sales": 210910.68,
+        "total_profit": 47705.85,
+        "total_orders": 18
+      },
+      {
+        "product_name": "Riverside Palais Royal Lawyers Bookcase, Royale Cherry Finish",
+        "total_sales": 206494.13,
+        "total_profit": 14291.57,
+        "total_orders": 11
+      },
+      {
+        "product_name": "Hewlett Packard LaserJet 3310 Copier",
+        "total_sales": 194880.35,
+        "total_profit": 73299.61,
+        "total_orders": 10
+      },
+      {
+        "product_name": "Bretford CR8500 Series Meeting Room Furniture",
+        "total_sales": 147412.21,
+        "total_profit": -1989.87,
+        "total_orders": 14
+      },
+      {
+        "product_name": "Sharp AL-1530CS Digital Copier",
+        "total_sales": 130046.81,
+        "total_profit": 11770.3,
+        "total_orders": 11
+      },
+      {
+        "product_name": "Hewlett-Packard cp1700 [D, PS] Series Color Inkjet Printers",
+        "total_sales": 128100.43,
+        "total_profit": 55281.39,
+        "total_orders": 10
+      },
+      {
+        "product_name": "GBC DocuBind 200 Manual Binding Machine",
+        "total_sales": 120342.74,
+        "total_profit": 50462.53,
+        "total_orders": 16
+      },
+      {
+        "product_name": "Canon imageCLASS 2200 Advanced Copier",
+        "total_sales": 114173.41,
+        "total_profit": -31885.68,
+        "total_orders": 7
+      }
+    ]
+  },
+  "strategic_insights": {
+    "total_sales": 14915600.82,
+    "total_profit": 1521767.98,
+    "profit_margin_percentage": 10.2,
+    "total_insights": 10,
+    "strategic_insights": [
+      {
+        "type": "strength",
+        "title": "Top sales category",
+        "message": "Technology leads category revenue at 5984248.18.",
+        "recommendation": "Protect availability and review whether the category's profit margin supports further growth."
+      },
+      {
+        "type": "opportunity",
+        "title": "Regional performance gap",
+        "message": "West leads revenue while Nunavut is lowest among reported regions.",
+        "recommendation": "Compare conversion, product mix and discounting in Nunavut with West before reallocating sales effort."
+      },
+      {
+        "type": "warning",
+        "title": "Loss-making subcategory",
+        "message": "Tables has cumulative profit of -99062.50.",
+        "recommendation": "Review discount levels, unit costs, shipping and return rates before scaling this subcategory."
+      },
+      {
+        "type": "warning",
+        "title": "Loss-making subcategory",
+        "message": "Bookcases has cumulative profit of -33582.13.",
+        "recommendation": "Review discount levels, unit costs, shipping and return rates before scaling this subcategory."
+      },
+      {
+        "type": "warning",
+        "title": "Loss-making subcategory",
+        "message": "Scissors, Rulers and Trimmers has cumulative profit of -7799.25.",
+        "recommendation": "Review discount levels, unit costs, shipping and return rates before scaling this subcategory."
+      },
+      {
+        "type": "warning",
+        "title": "Loss-making subcategory",
+        "message": "Rubber Bands has cumulative profit of -102.67.",
+        "recommendation": "Review discount levels, unit costs, shipping and return rates before scaling this subcategory."
+      },
+      {
+        "type": "warning",
+        "title": "Loss-making top product",
+        "message": "Polycom ViewStationª ISDN Videoconferencing Unit has revenue 255303.97 but profit -17771.27.",
+        "recommendation": "Investigate pricing, discounting and fulfilment costs for this product."
+      },
+      {
+        "type": "warning",
+        "title": "Loss-making top product",
+        "message": "Bretford CR8500 Series Meeting Room Furniture has revenue 147412.21 but profit -1989.87.",
+        "recommendation": "Investigate pricing, discounting and fulfilment costs for this product."
+      },
+      {
+        "type": "warning",
+        "title": "Loss-making top product",
+        "message": "Canon imageCLASS 2200 Advanced Copier has revenue 114173.41 but profit -31885.68.",
+        "recommendation": "Investigate pricing, discounting and fulfilment costs for this product."
+      },
+      {
+        "type": "performance",
+        "title": "Overall profit margin",
+        "message": "Overall profit margin is 10.20%.",
+        "recommendation": "Track margin alongside revenue so growth is not pursued at the expense of profitability."
+      }
+    ],
+    "generation_mode": "rule_based_fallback",
+    "provider": "none",
+    "data_scope": "bundled sample sales data"
+  },
+  "forecast_evaluation": {
+    "revenue": {
+      "mae": 52689.52,
+      "rmse": 68909.06,
+      "mape_percentage": 16.16,
+      "observations": 12
+    },
+    "profit": {
+      "mae": 9802.71,
+      "rmse": 12435.91,
+      "mape_percentage": 36.76,
+      "observations": 12
+    },
+    "evaluation_method": "chronological holdout; model trained on earlier months and tested on latest months",
+    "holdout_start": "2012-01",
+    "holdout_end": "2012-12",
+    "training_months": 36,
+    "holdout_months": 12,
+    "data_note": "Metrics describe this bundled sample dataset only; they do not guarantee future business accuracy."
+  }
+}

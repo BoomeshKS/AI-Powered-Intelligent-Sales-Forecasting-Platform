@@ -1,0 +1,38 @@
+.profile-page {max-width:990px;margin:auto;display:grid;gap:1.2rem;grid-template-columns:minmax(0,1fr)}
+.profile-page h1 {font-size:clamp(1.9rem,3vw,2.6rem);margin:0}
+.profile-identity {
+  background:radial-gradient(ellipse at 95% 0%,#7b8d44,transparent 60%),linear-gradient(120deg,#0e3933,#1d6150);
+  color:#fff;border-radius:16px;display:flex;align-items:center;gap:clamp(.8rem,2vw,1.6rem);
+  padding:clamp(1.1rem,3vw,2.5rem);overflow-wrap:anywhere
+}
+.profile-portrait {
+  display:grid;place-items:center;flex:none;width:clamp(64px,9vw,108px);aspect-ratio:1;
+  background:#e6efce;color:#184937;border-radius:50%;border:3px solid #ffffffa6;
+  font-size:clamp(1.5rem,3vw,2.3rem);font-weight:700
+}
+.profile-identity h2 {font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.2}
+.profile-identity p {margin:.3rem 0 0;color:#ebf4e6}
+.account-profile-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.profile-page .sg-panel {padding:clamp(1rem,2vw,2rem)}
+.profile-page .sg-panel h2 {margin-bottom:1.3rem}
+.profile-page .sg-form input {min-width:0;color:var(--ink)}
+.profile-details {display:grid;gap:.8rem;margin:0}
+.profile-details div {display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.profile-details dt {color:var(--muted)}
+.profile-details dd {margin:0;font-weight:600}
+.profile-details dd::first-letter {text-transform:uppercase}
+.profile-buttons,.profile-voice,.profile-options .sg-text {display:flex;align-items:center;gap:.75rem}
+.profile-buttons .button {padding:.65rem 1.2rem;height:auto}
+.profile-buttons .button:disabled {opacity:.6;cursor:default}
+.profile-options .theme-toggle {margin:.5rem 0 1rem;max-width:100%}
+.profile-options .theme-toggle button {min-height:38px}
+.profile-voice {cursor:pointer;margin:.45rem 0 1.1rem}
+.profile-voice input {accent-color:var(--blue);width:18px;height:18px;flex:none;margin:0}
+.profile-options .sg-text {border-top:1px solid var(--line);width:100%;padding-top:1rem;justify-content:space-between}
+.sidebar .profile-button>span:nth-child(2) {min-width:0}
+.profile-button b {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.popover,.welcome-toast {overflow-wrap:anywhere}
+.welcome-toast a {color:var(--blue);font-weight:650}
+.app-shell .m3-more {max-height:calc(100dvh - 90px);overflow-y:auto}
+@media(max-width:1050px){.account-profile-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.profile-options .theme-toggle button{padding:0 .3rem}.profile-identity p{font-size:.875rem}}

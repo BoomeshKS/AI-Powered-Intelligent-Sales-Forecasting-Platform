@@ -1,0 +1,211 @@
+.sg-access .eg-motion {
+  display:grid; place-items:center; width:36px; height:36px; flex:none; padding:0;
+  background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:10px;
+}
+.sg-access .eg-motion:hover {background:var(--blue-soft);color:var(--blue)}
+.sg-access .sg-cover button:focus-visible {outline:3px solid #fff;outline-offset:5px}
+.sg-access .login-caption {position:relative; z-index:1}
+
+/* The button holds a stable hit area while the three cards move inside it. */
+.sg-access .eg-deck {
+  width:min(93%,19.5rem); margin:clamp(28px,4.4svh,46px) 0 -14px 10px;
+}
+.sg-access .eg-card,.sg-access .eg-slides button {
+  padding:0; background:transparent; border:0; color:inherit;
+}
+.sg-access .eg-card {
+  display:block; width:100%; position:relative; perspective:750px; border-radius:18px;
+  touch-action:pan-y pinch-zoom; user-select:none; -webkit-tap-highlight-color:transparent;
+}
+.sg-access .eg-stack {
+  display:grid; align-items:stretch; transform-style:preserve-3d;
+  transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+  transition:transform .26s ease-out;
+}
+.sg-access .eg-face {
+  grid-area:1/1; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding:15px 20px; border-radius:17px; text-align:left;
+  border:1px solid #ffffff9e; box-shadow:0 10px 32px #0219253b, inset 0 1px 1px #fff9;
+  transform-origin:center; min-width:0; color:#123734; backface-visibility:hidden;
+}
+.sg-access .eg-face:nth-child(1) {background:linear-gradient(115deg,#fbfff9,#cef2e7)}
+.sg-access .eg-face:nth-child(2) {background:linear-gradient(115deg,#c8e8ff,#e8ddff)}
+.sg-access .eg-face:nth-child(3) {background:linear-gradient(115deg,#ffcf92,#ffebd2)}
+.sg-access .eg-face[data-depth="0"] {transform:translateZ(0);z-index:3}
+.sg-access .eg-face[data-depth="1"] {transform:translate3d(11px,-7px,-9px) rotate(5deg);z-index:2}
+.sg-access .eg-face[data-depth="2"] {transform:translate3d(-10px,-5px,-23px) rotate(-7deg);z-index:1}
+.sg-access .eg-face:not([data-depth="0"]) > span {opacity:0}
+.sg-access .eg-metric {display:grid; gap:2px}
+.sg-access .eg-face small {display:block; font-size:.82rem; font-weight:600; color:#385551}
+.sg-access .eg-face b {font-size:1.45rem; letter-spacing:-.035em; white-space:nowrap; font-weight:700}
+.sg-access .eg-spark {width:38%; text-align:right; min-width:0}
+.sg-access .eg-spark small {font-size:.75rem}
+.sg-access .eg-spark svg {display:block; width:100%; height:34px}
+.sg-access .eg-slides {
+  display:flex; justify-content:center; align-items:center; width:fit-content;
+  margin:11px auto 0; gap:1px; position:relative;
+}
+.sg-access .eg-slides button {width:32px; height:32px; display:grid; place-items:center; border-radius:12px}
+.sg-access .eg-slides button::before {
+  content:""; width:7px; height:7px; background:#c5eee8a8; border-radius:7px; box-shadow:0 1px 5px #00272670;
+}
+.sg-access .eg-slides button[aria-pressed="true"]::before {width:24px; background:#affbd8}
+.sg-access .eg-slides button:hover::before {background:white}
+@media (prefers-reduced-motion:no-preference) {
+  .sg-access[data-motion=true] .eg-stack {animation:deck-float 4s ease-in-out infinite}
+  .sg-access .eg-card:is(:hover,:focus-visible) .eg-stack {animation-play-state:paused}
+  .sg-access[data-motion=true] .eg-card:is(:hover,:focus-visible) .eg-face[data-depth="0"] {
+    transform:translate3d(0,-6px,14px);
+  }
+  .sg-access[data-motion=true] .eg-card:is(:hover,:focus-visible) .eg-face[data-depth="1"] {
+    transform:translate3d(14px,-8px,-8px) rotate(7deg);
+  }
+  .sg-access[data-motion=true] .eg-card:is(:hover,:focus-visible) .eg-face[data-depth="2"] {
+    transform:translate3d(-13px,-7px,-20px) rotate(-10deg);
+  }
+  .sg-access[data-motion=true] .eg-face {transition:transform .6s cubic-bezier(.22,.72,.19,1)}
+  .sg-access[data-motion=true] .eg-face[data-depth="0"] > span {transition:opacity .25s ease-in .08s}
+  .sg-access[data-motion=true] .eg-slides button::before {transition:width .32s}
+  @keyframes deck-float {0%,100% {translate:0 2px} 50% {translate:0 -8px}}
+}
+
+#login-intro .eg-eyebrow {
+  display:flex; align-items:center; gap:10px; font-size:.76rem; font-weight:750;
+  color:var(--blue); text-transform:uppercase; letter-spacing:.145em; margin:0 0 13px;
+}
+#login-intro .eg-eyebrow::before {
+  content:""; width:7px; height:7px; border-radius:50%; background:var(--blue); box-shadow:0 0 14px var(--blue);
+}
+#login-intro {
+  container-type:inline-size;
+  min-width:0; width:100%; max-width:420px; justify-self:center;
+  color:var(--ink); overflow-wrap:anywhere;
+}
+#login-intro h2 {font:550 min(16.2cqw,4.5rem)/1.02 var(--font-workspace); letter-spacing:-.065em; margin:0}
+#login-intro h2 em {font:italic 1.08em/1 Georgia,serif; letter-spacing:-.05em; color:var(--blue); white-space:nowrap}
+#login-intro .eg-desc {
+  margin:17px 0 26px; line-height:1.5; font-size:1.08rem; max-width:35ch; color:var(--muted);
+}
+.sg-access .eg-actions {display:grid; gap:11px}
+.sg-access .eg-actions button {
+  position:relative; display:flex; align-items:center; justify-content:center; gap:10px;
+  font-size:1rem; font-weight:650; color:var(--ink); padding:12px; min-height:52px;
+  border-radius:13px; background:color-mix(in srgb,var(--surface) 68%,transparent);
+  border:1px solid color-mix(in srgb,var(--line) 74%,var(--muted));
+  transition:box-shadow .24s, transform .24s, border-color .24s;
+}
+.sg-access .eg-actions .eg-voice {
+  color:white; border:1px solid transparent; background:linear-gradient(110deg,#135845,#0c7a6b);
+  box-shadow:0 6px 16px #16584619;
+}
+[data-theme=dark] .sg-access .eg-actions .eg-voice {
+  color:#0a3e33; background:linear-gradient(110deg,#c9f1ac,#8aebd9);
+}
+.sg-access .eg-voice svg:last-child {position:absolute; right:16px}
+.sg-access .eg-actions button:enabled:hover {
+  transform:translateY(-2px); border-color:var(--blue); box-shadow:0 8px 16px #10393120;
+}
+.sg-access .eg-actions button:disabled {opacity:.58; cursor:not-allowed}
+#login-intro .eg-hint {margin:13px 0 7px; font-size:.915rem; text-align:center; font-weight:550}
+#login-intro .eg-privacy {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:5px 10px; text-align:center; font-size:.795rem; color:var(--muted);
+}
+#login-intro .eg-privacy select {
+  font-size:.805rem; background:var(--surface); color:var(--ink);
+  font-weight:550; border:1px solid var(--line); border-radius:9px; padding:5px 6px; cursor:pointer;
+}
+.sg-access .eg-workspaces {
+  margin-top:clamp(20px,4svh,40px); padding-top:clamp(14px,2.8svh,28px);
+  border-top:1px solid color-mix(in srgb,var(--muted) 25%,transparent);
+}
+.sg-access .eg-workspaces h3 {font-weight:650; font-size:1rem; margin:0 0 12px; letter-spacing:-.02em}
+.sg-access .eg-roles {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px}
+.sg-access .eg-roles button {
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start;
+  background:color-mix(in srgb,var(--surface) 60%,transparent); border:1px solid var(--line);
+  text-align:left; border-radius:14px; padding:13px 10px; line-height:1.4;
+  transition:background .2s, border-color .2s, transform .2s;
+}
+.sg-access .eg-roles button:hover {background:var(--surface); border-color:var(--blue); transform:translateY(-2px)}
+.sg-access .eg-roles svg {color:var(--blue); margin-bottom:9px}
+.sg-access .eg-roles span {font-weight:650; font-size:.945rem}
+.sg-access .eg-roles small {color:var(--muted); font-size:.75rem; margin-top:3px}
+
+.sg-access .login-listener {
+  margin:-8px 0 18px; display:flex; align-items:center; gap:9px;
+  padding:9px 11px; background:var(--blue-soft); color:var(--blue); border-radius:12px;
+  font-size:.9rem; font-weight:550;
+}
+.sg-access .login-listener .eg-hint {flex:1}
+.sg-access .login-listener button {
+  display:grid; place-items:center; width:36px; height:36px; padding:0; flex:none;
+  border:1px solid var(--line); border-radius:10px; color:var(--blue); background:var(--surface);
+}
+.sg-access .eg-wave {display:flex; gap:2px; align-items:center; height:20px}
+.sg-access .eg-wave i {width:3px; border-radius:3px; height:10px; background:currentColor}
+.sg-access .eg-wave i:nth-child(even) {height:16px; animation-delay:-.4s}
+.sg-access .eg-wave i:nth-child(3) {height:20px; animation-delay:-.65s}
+
+@media (prefers-reduced-motion:no-preference) {
+  .sg-access[data-motion=true] #login-intro,.sg-access[data-motion=true] .sg-auth-card {
+    animation:login-panel-in .46s cubic-bezier(.16,.75,.25,1) both;
+  }
+  .sg-access[data-motion=true] [data-phase=listening] .eg-wave i {
+    animation-name:login-wave; animation-duration:.65s; animation-iteration-count:infinite; animation-direction:alternate;
+  }
+  @keyframes login-panel-in {from {opacity:0; transform:translateY(16px)}}
+  @keyframes login-wave {to {transform:scaleY(.24)}}
+}
+.sg-access[data-motion=false] .sg-auth-card, .sg-access .sg-auth-card .welcome-submit {animation:none}
+
+@container (max-width:399px) {
+  .sg-access .eg-roles small {display:none}
+  .sg-access .eg-roles button {align-items:center}
+}
+@container (max-width:340px) {
+  .sg-access .eg-roles {gap:6px}
+  .sg-access .eg-roles button {padding-inline:2px}
+  .sg-access .eg-roles span {font-size:.9rem}
+}
+@media (max-height:800px) and (min-width:761px) {
+  #login-intro h2 {font-size:min(15cqw,4rem)}
+  #login-intro .eg-desc {margin:13px 0 22px}
+  .sg-access .eg-workspaces {margin-top:24px; padding-top:18px}
+}
+@media (max-width:1000px), (max-height:670px) {
+  .sg-access .eg-face {padding:11px 14px}
+  .sg-access .eg-face b {font-size:1.16rem}
+  .sg-access .eg-spark svg {height:27px}
+}
+@media (max-width:760px) {
+  .sg-access .eg-motion {width:35px; height:35px}
+  .sg-access .eg-deck {margin:0 auto -13px; width:min(90%,273px)}
+  .sg-access .eg-slides {background:#052b34ab; padding-inline:6px; border-radius:20px; margin-top:13px}
+  .sg-access .eg-slides button {height:29px; width:39px}
+  #login-intro .eg-eyebrow {justify-content:center;font-size:.68rem;margin-bottom:9px}
+  .sg-access .eg-face small {font-size:.76rem}
+  #login-intro {padding:0 6px}
+  #login-intro h2 {font-size:clamp(1.7rem,9cqw,2.5rem); text-align:center}
+  #login-intro h2 br {display:none}
+  #login-intro .eg-desc {margin:10px auto 18px; text-align:center; font-size:1rem}
+  .sg-access .eg-workspaces {margin-top:20px; padding-top:14px}
+  .sg-access .eg-workspaces h3 {text-align:center}
+  .sg-access .eg-roles button {align-items:center; flex-direction:row; justify-content:center; gap:7px; padding:14px 1px}
+  .sg-access .eg-roles svg {margin:0; width:17px}
+  .sg-access .eg-roles small {display:none}
+}
+@media (max-width:380px) {
+  .sg-access .eg-face {gap:5px}
+  .sg-access .eg-roles button {flex-direction:column; padding:11px 2px}
+}
+.sg-large-type .sg-access .eg-roles {grid-template-columns:1fr}
+.sg-large-type .sg-access .eg-roles button {flex-direction:row; align-items:center; justify-content:center; gap:10px}
+.sg-large-type .sg-access .eg-roles svg {margin:0}
+.sg-large-type .sg-access .eg-roles small, .sg-large-type .sg-access .eg-voice svg:last-child {display:none}
+.sg-large-type .sg-access .eg-face b {font-size:1.08rem}
+.sg-large-type .sg-access .eg-spark small {font-size:.68rem}
+@media (max-width:415px), (min-width:761px) and (max-width:865px) {
+  .sg-large-type .sg-access .eg-face {padding:10px; gap:6px}
+  .sg-large-type .sg-access .eg-face b {font-size:1rem}
+}

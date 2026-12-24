@@ -1,0 +1,2 @@
+# Preserve the original CR-delimited reference dataset byte-for-byte.
+backend/data/superstoreSales.csv -text -diff

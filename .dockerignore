@@ -1,0 +1,16 @@
+.git
+.env
+**/.env
+.venv
+**/venv
+**/__pycache__
+**/node_modules
+frontend/dist
+.local
+**/*.db
+**/*.sqlite3
+**/*.joblib
+**/*.log
+backend/tests
+deliverables
+docs
