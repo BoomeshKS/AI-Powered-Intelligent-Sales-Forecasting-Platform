@@ -2,11 +2,11 @@
 
 [Project home](../README.md) · [Workspace guide](WORKSPACE.md) · [Verification results](VERIFICATION.md)
 
-Run commands from the repository root. Keep local settings in `.env` using [the example](../.env.example) as a template.
+Run commands from the repository root. Keep backend settings in `backend/.env` using [backend/.env.example](../backend/.env.example) as a template, and public frontend settings in `frontend/.env` using [frontend/.env.example](../frontend/.env.example).
 
 ## Persistence and accounts
 
-SQLite defaults to `backend/salesgenie.db`. Select an existing database by setting `DATABASE_URL` in the root `.env`. The canonical sample is `.env.example`. Run from the repository root so relative paths resolve consistently. The app migrates at startup. The explicit migration command is useful before releasing a new version.
+SQLite defaults to `backend/salesgenie.db`. Select an existing database by setting `DATABASE_URL` in `backend/.env`. Run from the repository root so relative paths resolve consistently. The app migrates at startup. The explicit migration command is useful before releasing a new version.
 
 For PostgreSQL set `DATABASE_URL=postgresql+psycopg2://USER:PASSWORD@HOST:5432/DATABASE` and run the same migration command. New records are assigned to the signed-in owner. Legacy rows retain their IDs under a disabled account named `legacy@invalid.local`. Grant an operator access to that workspace by creating a manager with the membership CLI. Registration always provisions a salesperson.
 
@@ -39,6 +39,6 @@ The existing administrator connector can use `HUBSPOT_ACCESS_TOKEN` on the serve
 The Compose stack serves HTTPS via Caddy, runs one FastAPI worker, stores relational data in PostgreSQL 16, and persists trusted model bundles. Ports 80 and 443 serve the proxy. The database stays on the internal network.
 
 1. Point a hostname at the deployment host and allow inbound 80/443. Install Docker with Compose.
-2. Copy `.env.example` to `.env`. Set `SALES_DOMAIN`, a URL-safe random `POSTGRES_PASSWORD` and a separate random `JWT_SECRET`. Generate each with `python -c "import secrets; print(secrets.token_urlsafe(48))"`. Configure only providers you intend to use.
+2. Copy `backend/.env.example` to `backend/.env` (or pass values via Compose/OS environment). Set `SALES_DOMAIN`, a URL-safe random `POSTGRES_PASSWORD` and a separate random `JWT_SECRET`. Generate each with `python -c "import secrets; print(secrets.token_urlsafe(48))"`. Configure only providers you intend to use.
 3. Run `docker compose up -d --build` and `docker compose logs app proxy`. Verify HTTPS and `/health` on the configured hostname. Register a private account or run `docker compose exec app python -m backend.provision ...` to create a manager.
 4. Back up the PostgreSQL and model volumes. The forecast model level, version, input fingerprint and predictions are also stored in the database.

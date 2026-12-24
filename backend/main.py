@@ -137,12 +137,21 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[] if auth.production else [
+_cors_env = os.getenv("CORS_ORIGINS", "")
+allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in _cors_env.split(",")
+    if origin.strip() and origin.strip() != "*"
+]
+if not allowed_origins and not auth.production:
+    allowed_origins = [
         "http://localhost:5173",
         "http://127.0.0.1:5173"
-    ],
+    ]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
@@ -729,9 +738,9 @@ def send_outreach(
             detail="Campaign has already been sent"
         )
 
-    if not os.getenv("SMTP_HOST"):
-        raise HTTPException(409,"SMTP is unavailable. The message remains a draft.")
-    # Durably reserve delivery before contacting SMTP, including across workers.
+    if not os.getenv("RESEND_API_KEY") and not os.getenv("SMTP_HOST"):
+        raise HTTPException(409,"Email delivery is unavailable (configure RESEND_API_KEY or SMTP_HOST). The message remains a draft.")
+    # Durably reserve delivery before contacting the mail provider, including across workers.
     claim=db.execute(update(models.OutreachCampaign).where(
         models.OutreachCampaign.campaign_id==campaign_id,
         models.OutreachCampaign.campaign_status=="Draft"
@@ -746,11 +755,11 @@ def send_outreach(
         campaign.campaign_status="Failed"
         campaign.delivery="unconfirmed"
         db.commit()
-        raise HTTPException(502,"SMTP delivery could not be confirmed. Check the mail provider before retrying.")
-    if delivery!="smtp":
+        raise HTTPException(502,"Email delivery could not be confirmed. Check the mail provider before retrying.")
+    if delivery not in ("smtp", "resend"):
         campaign.campaign_status="Draft"
         db.commit()
-        raise HTTPException(409,"SMTP is unavailable. The message remains a draft.")
+        raise HTTPException(409,"Email delivery is unavailable. The message remains a draft.")
     campaign.delivery=delivery
     outreach.record_event(db,lead,"sent",campaign)
     return campaign

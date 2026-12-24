@@ -1,10 +1,10 @@
 /* The search palette is rendered outside the app shell. */
-.sg-scrim{position:fixed;inset:0;z-index:80;background:#031e1a69;backdrop-filter:blur(4px)}
+.sg-scrim{position:fixed;inset:0;z-index:80;background:#1a0b2e73;backdrop-filter:blur(4px)}
 .sg-search-dialog{
   position:fixed;z-index:81;left:50%;top:clamp(12px,12dvh,110px);translate:-50% 0;
   width:min(585px,calc(100vw - 24px));overflow:hidden;isolation:isolate;
   background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;
-  box-shadow:0 18px 86px #001e1942;font-size:1rem;
+  box-shadow:0 18px 86px #1a0b2e4d;font-size:1rem;
 }
 .sg-reader{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
 .sg-search-row,.sg-search-tips{display:flex;gap:12px;padding:16px;align-items:center}

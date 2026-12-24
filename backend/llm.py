@@ -10,10 +10,12 @@ import os
 import re
 from typing import Optional, Tuple
 
+from pathlib import Path
+
 import httpx
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parent / ".env", override=False)
 
 
 def _timeout() -> float:
@@ -93,7 +95,7 @@ def generate_json(
             response = httpx.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
 
-                params={"key": api_key},
+                headers={"x-goog-api-key": api_key},
 
                 timeout=_timeout(),
 

@@ -1,22 +1,22 @@
 .sg-login.sg-access {
   --night:0;
   --dusk:0;
-  --horizon:#edf5ef;
-  --depth:#d9ebe8;
+  --horizon:#fcf2ef;
+  --depth:#f6d9d1;
   grid-template-columns:minmax(0,3fr) minmax(410px,2fr);
   overflow-x:clip;
   background:radial-gradient(ellipse at 55% 75%,var(--depth),transparent 62%),var(--horizon);
 }
 [data-theme=dark] .sg-login.sg-access {
-  --horizon:#050f14;
-  --depth:#0b2628;
-  --surface:#0d1d20;
-  --surface-2:#152b30;
-  --ink:#f3f9fa;
-  --blue:#a7f0d3;
-  --muted:#b7cccb;
-  --line:#294143;
-  --blue-soft:#143331;
+  --horizon:#0d0419;
+  --depth:#240f3d;
+  --surface:#1A0B2E;
+  --surface-2:#281344;
+  --ink:#fff2ee;
+  --blue:#FFB7A5;
+  --muted:#cfb6d8;
+  --line:#3d2459;
+  --blue-soft:#351952;
 }
 .sg-access .sg-cover {
   position:sticky; top:0; align-self:start; height:100svh; min-height:510px;
@@ -26,15 +26,15 @@
 /* The image continues under the controls. Fade the whole scene, including the stars. */
 .sg-access .login-landscape {
   position:absolute; inset:0 -35% 0 0; z-index:-1; isolation:isolate;
-  overflow:hidden; pointer-events:none; background:#244e55;
+  overflow:hidden; pointer-events:none; background:#1A0B2E;
   mask-image:linear-gradient(90deg,#000 38%,#000f 46%,#000d 56%,#0008 68%,#0002 81%,transparent 95%);
 }
 .sg-access .login-landscape .hero-film::after {
   background:
-    radial-gradient(ellipse 64% 36% at 7% 0,#03282ee0,transparent),
-    radial-gradient(ellipse 60% 38% at 20% 69%,#021e2e88,transparent),
-    radial-gradient(ellipse at 39% 35%,#ffda8930,transparent 42%),
-    linear-gradient(180deg,#1a646f7a,transparent 35%,#061f2c50 58%,#05282ba6 74%,#03191eeb);
+    radial-gradient(ellipse 64% 36% at 7% 0,#1a0b2ee6,transparent),
+    radial-gradient(ellipse 60% 38% at 20% 69%,#1a0b2e88,transparent),
+    radial-gradient(ellipse at 39% 35%,#ffb7a544,transparent 42%),
+    linear-gradient(180deg,#2d144a7a,transparent 35%,#1a0b2e55 58%,#1a0b2ea8 74%,#120622eb);
 }
 .sg-access .login-light,.sg-access .login-light > div {
   position:absolute; inset:0; pointer-events:none;
@@ -69,11 +69,11 @@
 }
 .sg-access[data-motion=false] .login-light > * {transition:none}
 .sg-access[data-motion=false] .sg-cover .paint-layer {animation-play-state:paused}
-.sg-access .sg-wordmark .genie-name {text-shadow: 0 2px 10px #052c2461}
+.sg-access .sg-wordmark .genie-name {text-shadow: 0 2px 10px #1a0b2e88}
 .sg-access .sg-cover .sg-cover-copy {
   margin-top:0;
   max-width: 100%;
-  text-shadow: 0 2px 15px #001d1699;
+  text-shadow: 0 2px 15px #1a0b2eaa;
 }
 .sg-access .sg-cover h1.welcome-title {
   font-size: min(11.7cqw, 9svh, 5.4rem);
@@ -125,12 +125,12 @@
 .sg-access .voice-choice input {margin: 0; flex: none}
 .sg-access .sg-error {margin: 0; overflow-wrap: anywhere; font-size: .94rem}
 .sg-access .sg-auth-card .button.primary {
-  background: linear-gradient(115deg,#105947, #107561);
-  color: #fff; border: 1px solid #0d654e;
+  background: linear-gradient(115deg,#1A0B2E, #3d1861);
+  color: #FFB7A5; border: 1px solid #351554;
   min-height: 50px; border-radius: 12px; font-size: 1rem;
-  box-shadow: 0 4px 13px #15634923;
+  box-shadow: 0 4px 14px #1a0b2e33;
 }
-.sg-access .welcome-submit::before {background: linear-gradient(115deg,#104937,#0b6958)}
+.sg-access .welcome-submit::before {background: linear-gradient(115deg,#2a1046,#52227a)}
 .sg-access .access-switch {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 6px;
   border-top: 1px solid var(--line); padding-top: 17px; margin-top: 22px;
@@ -163,8 +163,8 @@
   }
   .sg-access .login-landscape .hero-film::after {
     background:
-      radial-gradient(ellipse 82% 48% at 8% 5%, #032e2ae3, transparent),
-      linear-gradient(180deg,#07445077,transparent 37%,#042c28cf 82%,#042b27eb);
+      radial-gradient(ellipse 82% 48% at 8% 5%, #1a0b2ee3, transparent),
+      linear-gradient(180deg,#2d144a77,transparent 37%,#1a0b2ecf 82%,#120622eb);
   }
   .sg-large-type .sg-access .sg-cover {min-height:365px}
   .sg-access .sg-wordmark {gap: 8px}

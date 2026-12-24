@@ -1,4 +1,5 @@
-const BASE = import.meta.env.VITE_API_URL || "/api";
+const RAW_BASE = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "");
+const BASE = RAW_BASE || "/api";
 let token = null;
 let pending = null;
 const channel = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel("salesgenie-session");

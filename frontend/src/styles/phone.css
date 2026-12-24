@@ -7,10 +7,10 @@
   width:min(420px,calc(100vw - 1.25rem)); height:min(860px,calc(100dvh - 1.5rem));
   max-height:calc(100dvh - 1.5rem); padding:0; border-radius:20px;
   background:var(--surface); color:var(--ink); border:1px solid var(--line);
-  box-shadow:0 18px 100px #091b1a50; overflow:hidden;
+  box-shadow:0 18px 100px #1a0b2e55; overflow:hidden;
 }
 .phone-preview[open] { display:flex; flex-direction:column; }
-.phone-preview::backdrop { background:#061713a8; backdrop-filter:blur(3px); }
+.phone-preview::backdrop { background:#1a0b2ea8; backdrop-filter:blur(3px); }
 .phone-preview header { padding:.55rem .85rem; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
 .phone-preview h2 { display:flex; align-items:center; gap:.5rem; font-size:1rem; margin:0; }
 .phone-preview iframe { display:block; width:100%; flex:1; min-height:0; border:none; background:var(--canvas); }

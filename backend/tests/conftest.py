@@ -13,9 +13,14 @@ os.environ["DATABASE_URL"] = os.environ.get("SALESGENIE_TEST_DATABASE_URL", f"sq
 os.environ["MODEL_DIR"] = f"{_tmp}/models"
 
 # Disable external AI and email services during testing
+os.environ["APP_ENV"] = "development"
 os.environ["LLM_PROVIDER"] = "none"
-for key in ("SMTP_HOST","GEMINI_API_KEY","OPENAI_API_KEY","GROQ_API_KEY","HUBSPOT_ACCESS_TOKEN"):
-    os.environ[key]=""
+for key in (
+    "SMTP_HOST", "RESEND_API_KEY", "RESEND_FROM",
+    "GEMINI_API_KEY", "OPENAI_API_KEY", "GROQ_API_KEY", "HUBSPOT_ACCESS_TOKEN",
+    "CORS_ORIGINS", "COOKIE_SAMESITE", "COOKIE_SECURE",
+):
+    os.environ[key] = ""
 
 # Add the backend folder to Python's import path
 sys.path.insert(

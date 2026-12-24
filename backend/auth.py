@@ -25,6 +25,18 @@ router = APIRouter(prefix="/api/auth", tags=["Accounts"])
 hasher = PasswordHasher()
 dummy_hash = hasher.hash(secrets.token_urlsafe(24))
 production = os.getenv("APP_ENV") == "production"
+cookie_samesite = (os.getenv("COOKIE_SAMESITE") or "strict").strip().lower()
+if cookie_samesite not in {"strict", "lax", "none"}:
+    raise RuntimeError("COOKIE_SAMESITE must be one of: strict, lax, none.")
+_cookie_secure_env = os.getenv("COOKIE_SECURE", "").strip().lower()
+if _cookie_secure_env in {"true", "1", "yes"}:
+    cookie_secure = True
+elif _cookie_secure_env in {"false", "0", "no"}:
+    cookie_secure = False
+else:
+    cookie_secure = production or cookie_samesite == "none"
+if cookie_samesite == "none":
+    cookie_secure = True
 secret = os.getenv("JWT_SECRET") or (None if production else secrets.token_urlsafe(48))
 if not secret or len(secret) < 32:
     raise RuntimeError("Set JWT_SECRET to a random secret of at least 32 characters.")
@@ -130,7 +142,7 @@ def digest(value):
 def issue(response, session, user, refresh):
     now = datetime.now(timezone.utc)
     claims = dict(sub=str(user.id), sid=session.id, iss=issuer, aud=audience, iat=now, exp=now+timedelta(minutes=10))
-    response.set_cookie("sg_refresh", refresh, httponly=True, secure=production, samesite="strict",
+    response.set_cookie("sg_refresh", refresh, httponly=True, secure=cookie_secure, samesite=cookie_samesite,
                         path="/api/auth", max_age=7*86400)
     response.headers["Cache-Control"] = "no-store"
     return {"access_token": jwt.encode(claims, secret, algorithm="HS256"), "user": profile(user)}
@@ -210,7 +222,7 @@ def logout(request: Request, response: Response, db=Depends(get_db)):
     db.commit()
     if session_id:
         hubspot_sessions.disconnect(session_id)
-    response.delete_cookie("sg_refresh", path="/api/auth")
+    response.delete_cookie("sg_refresh", path="/api/auth", httponly=True, secure=cookie_secure, samesite=cookie_samesite)
 
 
 @router.get("/me")

@@ -23,6 +23,9 @@ services:
       APP_ENV: production
       JWT_SECRET: ${JWT_SECRET:?Set a random signing key of at least 32 characters}
       DATABASE_URL: postgresql+psycopg2://salesgenie:${POSTGRES_PASSWORD}@db/salesgenie
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      COOKIE_SAMESITE: ${COOKIE_SAMESITE:-strict}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
       LLM_PROVIDER: ${LLM_PROVIDER:-none}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
@@ -31,6 +34,8 @@ services:
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       HUBSPOT_ACCESS_TOKEN: ${HUBSPOT_ACCESS_TOKEN:-}
       CRM_WEBHOOK_KEY: ${CRM_WEBHOOK_KEY:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM: ${RESEND_FROM:-}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_USER: ${SMTP_USER:-}

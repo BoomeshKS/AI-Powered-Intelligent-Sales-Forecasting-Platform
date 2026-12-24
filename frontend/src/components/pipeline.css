@@ -65,7 +65,7 @@
 .pipe-lane header {padding:2px 3px 8px}
 .sg-pipeline .pipe-lane h3 {font-size:.94rem;color:var(--ink);margin:0}
 .pipe-lane h3::before {content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
-.pipe-lane[data-stage="New"] h3::before,.pipe-lane[data-stage="Contacted"] h3::before {background:#8ba259}
+.pipe-lane[data-stage="New"] h3::before,.pipe-lane[data-stage="Contacted"] h3::before {background:#a06ab8}
 .pipe-lane[data-stage="Proposal"] h3::before,.pipe-lane[data-stage="Negotiation"] h3::before {background:#c18c39}
 .pipe-lane[data-stage$="Lost"] h3::before {background:#b96755}
 .pipe-lane h3 span {padding:1px 7px;border-radius:9px;font-size:.8rem;background:var(--surface);color:var(--muted)}
@@ -80,7 +80,7 @@
 .pipe-lane article {display:grid;gap:6px;grid-template-columns:minmax(0,1fr);box-shadow:var(--shadow);transition:box-shadow .2s,opacity .2s}
 .pipe-lane article + article {margin-top:8px}
 .pipe-lane article[draggable=true] {cursor:grab}
-.pipe-lane article:hover,.pipe-lane article:focus-within {box-shadow:0 4px 12px #0d433a14;border-color:color-mix(in srgb,var(--teal) 36%,var(--line))}
+.pipe-lane article:hover,.pipe-lane article:focus-within {box-shadow:0 4px 12px #1a0b2e18;border-color:color-mix(in srgb,var(--teal) 36%,var(--line))}
 .pipe-lane article[data-moving="true"] {opacity:.48}
 .pipe-card-heading {display:flex;align-items:flex-start;gap:5px;font-size:.97rem;line-height:1.35;color:var(--ink)}
 .pipe-card-heading svg {flex:none;color:var(--muted);margin:2px 0 0 -3px}
@@ -108,7 +108,7 @@
 .sg-simulator .sim-results span,.sg-simulator :is(.sim-inputs,.sim-results) p {margin:0;font-size:.9rem;color:var(--muted)}
 .sg-simulator .sim-results strong {display:block;color:var(--ink);font-size:1rem}
 .sim-track {height:9px;background:var(--surface);border-radius:5px;overflow:hidden}
-.sim-track i {display:block;height:100%;background:linear-gradient(90deg,var(--teal),#8aa552);transition:width .22s}
+.sim-track i {display:block;height:100%;background:linear-gradient(90deg,#1A0B2E,#FFB7A5);transition:width .22s}
 @container (min-width:960px) {
   .pipe-rail:not([data-count="3"]) {grid-auto-columns:calc((100% - 36px) / 4)}
 }

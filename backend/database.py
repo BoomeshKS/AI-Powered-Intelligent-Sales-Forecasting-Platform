@@ -6,25 +6,35 @@ from pathlib import Path
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-# Load environment variables
-load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+# Load environment variables (OS env / InstaBox Organization Secrets > backend/.env)
+_BACKEND_ENV = Path(__file__).resolve().parent / ".env"
+load_dotenv(_BACKEND_ENV, override=False)
 
 # Select database from environment
 # Defaults to SQLite if DATABASE_URL is not configured
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "sqlite:///./backend/salesgenie.db"
-)
+).strip()
+
+# Normalize Neon / Heroku style PostgreSQL URLs to SQLAlchemy psycopg2 driver
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = "postgresql+psycopg2://" + DATABASE_URL[len("postgres://"):]
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = "postgresql+psycopg2://" + DATABASE_URL[len("postgresql://"):]
 
 # Configure database connection
 connect_args = {}
+engine_kwargs = {"pool_pre_ping": True}
 
 if DATABASE_URL.startswith("sqlite"):
     connect_args = {"check_same_thread": False}
 
-elif not DATABASE_URL.startswith(
-    ("postgresql://", "postgresql+psycopg2://")
-):
+elif DATABASE_URL.startswith("postgresql+psycopg2://"):
+    # Neon serverless PostgreSQL drops idle connections; recycle avoids stale sockets.
+    engine_kwargs["pool_recycle"] = 300
+
+else:
     raise ValueError("Unsupported database URL")
 
 
@@ -32,7 +42,7 @@ elif not DATABASE_URL.startswith(
 engine = create_engine(
     DATABASE_URL,
     connect_args=connect_args,
-    pool_pre_ping=True
+    **engine_kwargs
 )
 
 

@@ -1,22 +1,43 @@
-# Local configuration and credentials
+# Local configuration, secrets and credentials
 .env
 .env.*
 !.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*.pem
+*.key
+serviceAccountKey*.json
+*firebase-adminsdk*.json
 
-# Python and test output
+# Firebase Hosting cache and logs
+.firebase/
+firebase-debug.log*
+ui-debug.log*
+
+# Python virtual environments, caches and test output
 venv/
+.venv/
 .venv*/
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 
-# Frontend dependencies and builds
+# Frontend dependencies and build output
 node_modules/
+frontend/node_modules/
 dist/
+frontend/dist/
 
-# Runtime databases, trained models and release files
+# Runtime databases, trained models and release artifacts
 .local/
 /deliverables/
 *.db
@@ -28,6 +49,8 @@ dist/
 *.joblib
 *.log
 
-# Desktop metadata
+# IDE and OS metadata
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db

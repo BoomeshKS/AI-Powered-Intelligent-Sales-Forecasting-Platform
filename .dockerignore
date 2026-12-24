@@ -1,6 +1,12 @@
 .git
 .env
+.env.*
 **/.env
+**/.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+.firebase
 .venv
 **/venv
 **/__pycache__
@@ -8,6 +14,7 @@
 frontend/dist
 .local
 **/*.db
+**/*.sqlite
 **/*.sqlite3
 **/*.joblib
 **/*.log

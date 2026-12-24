@@ -427,7 +427,7 @@ def gemini_insight(lead):
                 "https://generativelanguage.googleapis.com/"
                 f"v1beta/models/{model}:generateContent"
             ),
-            params={"key": key},
+            headers={"x-goog-api-key": key},
             timeout=20,
             json={
                 "contents": [

@@ -1,21 +1,21 @@
 /* Keep category identity across the command center and analytics. */
 :root {
-  --chart-sky: #16675e;
-  --chart-indigo: #556e3b;
-  --chart-violet: #7f913e;
-  --chart-amber: #ae803d;
-  --chart-aqua: #498890;
-  --chart-jade: #338061;
-  --chart-rose: #99624d;
+  --chart-sky: #1A0B2E;
+  --chart-indigo: #5b2d86;
+  --chart-violet: #9e5498;
+  --chart-amber: #d47a66;
+  --chart-aqua: #FFB7A5;
+  --chart-jade: #8c3f34;
+  --chart-rose: #c75b7a;
 }
 :root[data-theme="dark"] {
-  --chart-sky: #71c4bc;
-  --chart-indigo: #b1c38a;
-  --chart-violet: #cfdb91;
-  --chart-amber: #e9b975;
-  --chart-aqua: #83cad1;
-  --chart-jade: #82d8ab;
-  --chart-rose: #e1a88d;
+  --chart-sky: #FFB7A5;
+  --chart-indigo: #c7a2f0;
+  --chart-violet: #e3a7d8;
+  --chart-amber: #ffd1c4;
+  --chart-aqua: #f29d89;
+  --chart-jade: #e092b4;
+  --chart-rose: #ff9eb5;
 }
 .analytics-stage .pipeline-track i, .pipeline-row .pipeline-track i,
 .rate-row .pipeline-track i, .analytics-bands .analytics-band-track i {

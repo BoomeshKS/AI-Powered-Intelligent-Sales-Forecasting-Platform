@@ -26,7 +26,7 @@ The local demo uses SQLite and runs without API keys. The [deployment guide](doc
 | Forecasting | [Weekly workspace forecasts](backend/services/ledger_forecast.py) · [Monthly sample forecasts](backend/services/sales_forecasting.py) · [Model evaluation](backend/services/forecast_evaluation.py) |
 | Sample data | [Lead and sales datasets](backend/data) · [CSV import templates](frontend/public/templates) · [Data definitions](docs/DATA.md) |
 | Tests | [Backend and browser tests](backend/tests) · [Frontend tests](frontend/tests) · [Training and evaluation scripts](backend/scripts) |
-| Deployment | [Configuration and accounts](docs/OPERATIONS.md) · [Environment template](.env.example) · [Docker Compose](compose.yaml) |
+| Deployment | [Configuration and accounts](docs/OPERATIONS.md) · [InstaBox guide](docs/INSTABOX_DEPLOY.md) · [Backend env template](backend/.env.example) · [Frontend env template](frontend/.env.example) · [Docker Compose](compose.yaml) |
 
 ## Milestone 4 demo
 
@@ -47,7 +47,7 @@ Use Python 3.12 and Node 22. From the repository root, run the following command
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m pip install -r backend/requirements.txt
 npm.cmd --prefix frontend ci
 npm.cmd --prefix frontend run build
 .\.venv\Scripts\python -m backend.migrations
@@ -59,7 +59,7 @@ Open [SalesGenie](http://127.0.0.1:8000) or [interactive API documentation](http
 
 On macOS/Linux use `.venv/bin/python` and `npm`. For frontend development, keep the API on port 8000 and run `npm --prefix frontend run dev` in another terminal. Open [Vite](http://127.0.0.1:5173). Deep links such as `/leads/1` and `/forecast` work through Vite, the built-in FastAPI static server and the deployment proxy.
 
-The local demo runs without external API keys. See [configuration and deployment](docs/OPERATIONS.md) for private accounts, PostgreSQL, optional providers and HTTPS. The root `main.py` and `requirements.txt` keep the original launch and installation commands working.
+The local demo runs without external API keys. See [configuration and deployment](docs/OPERATIONS.md) for private accounts, PostgreSQL, optional providers and HTTPS, and [InstaBox deployment](docs/INSTABOX_DEPLOY.md) for hosting the backend separately from Firebase Hosting.
 
 ## Tests and model checks
 

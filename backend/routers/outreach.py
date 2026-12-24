@@ -510,10 +510,37 @@ def generate_email(
 def deliver(lead, campaign) -> str:
 
     """
-    Send email using SMTP if configured.
+    Send email using Resend API (preferred) or SMTP if configured.
 
-    If SMTP is not configured, return manual.
+    If neither provider is configured, return manual.
     """
+
+    resend_key = os.getenv("RESEND_API_KEY", "").strip()
+    if resend_key:
+        if not lead.email:
+            raise ValueError("Lead has no email address")
+        import httpx
+        sender = (
+            os.getenv("RESEND_FROM", "").strip()
+            or os.getenv("SMTP_FROM", "").strip()
+            or "SalesGenie <onboarding@resend.dev>"
+        )
+        response = httpx.post(
+            "https://api.resend.com/emails",
+            headers={
+                "Authorization": f"Bearer {resend_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "from": sender,
+                "to": [lead.email],
+                "subject": campaign.email_subject or "",
+                "text": campaign.email_content or "",
+            },
+            timeout=15.0,
+        )
+        response.raise_for_status()
+        return "resend"
 
     host = os.getenv("SMTP_HOST")
 
